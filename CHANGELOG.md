@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.5](https://github.com/Polymarket/rs-clob-client/compare/v0.4.4...v0.4.5) - 2026-03-24
+
+### Fixed
+
+- *(ws)* parse RETRYING and FAILED trade statuses ([#300](https://github.com/Polymarket/rs-clob-client/pull/300))
+- Config::default() zero heartbeat_interval ([#290](https://github.com/Polymarket/rs-clob-client/pull/290))
+
+### Other
+
+- *(cargo)* bump tokio-tungstenite from 0.28.0 to 0.29.0 ([#302](https://github.com/Polymarket/rs-clob-client/pull/302))
+- *(gha)* bump ytanikin/pr-conventional-commits from 1.5.1 to 1.5.2 ([#301](https://github.com/Polymarket/rs-clob-client/pull/301))
+
 ## [0.4.4](https://github.com/Polymarket/rs-clob-client/compare/v0.4.3...v0.4.4) - 2026-03-17
 
 ### Fixed
