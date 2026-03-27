@@ -136,6 +136,35 @@ impl Client<Unauthenticated> {
 
 // Methods available in any state
 impl<S: State> Client<S> {
+    /// Subscribes to the raw market data stream for specified assets.
+    ///
+    /// Returns ALL market event types (`Book`, `PriceChange`, `LastTradePrice`,
+    /// `TickSizeChange`, `BestBidAsk`, `NewMarket`, `MarketResolved`) as
+    /// [`WsMessage`] variants in **wire order** — the order the server sent them.
+    ///
+    /// Unlike the typed convenience methods (`subscribe_orderbook`, `subscribe_prices`,
+    /// etc.), this does NOT filter by event type. Use this when you need to process
+    /// multiple event types while preserving their relative ordering.
+    ///
+    /// When `custom_features` is true, the subscription also receives `BestBidAsk`,
+    /// `NewMarket`, and `MarketResolved` events (same as the server-side
+    /// `custom_feature_enabled` flag).
+    ///
+    /// # Arguments
+    ///
+    /// * `asset_ids` - List of asset/token IDs to monitor
+    /// * `custom_features` - Enable additional event types (best_bid_ask, new_market, market_resolved)
+    pub fn subscribe_market_raw(
+        &self,
+        asset_ids: Vec<U256>,
+        custom_features: bool,
+    ) -> Result<impl Stream<Item = Result<WsMessage>> + use<S>> {
+        let resources = self.inner.get_or_create_channel(ChannelType::Market)?;
+        resources
+            .subscriptions
+            .subscribe_market_with_options(asset_ids, custom_features)
+    }
+
     /// Subscribes to real-time orderbook updates for specified market assets.
     ///
     /// Returns a stream of orderbook snapshots showing all bid and ask levels.
